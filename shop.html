@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop Cuffy's Boardwalk - Tees, fleece, souvenirs, accessories and resort wear for the whole family!">
+    <title>Boardwalk Shop - Cuffy's of Cape Cod</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <!-- Google Analytics 4 - Enhanced Tracking -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3NZQ56EG2G"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        
+        // Configure Google Analytics with enhanced tracking
+        gtag('config', 'G-3NZQ56EG2G', {
+            'send_page_view': true,
+            'cookie_flags': 'SameSite=None;Secure',
+            'anonymize_ip': true,
+            'allow_google_signals': true,
+            'allow_ad_personalization_signals': false
+        });
+        
+        // Track page visibility
+        gtag('event', 'page_view', {
+            'page_title': 'Boardwalk Shop',
+            'page_location': window.location.href,
+            'page_path': '/shop.html'
+        });
+    </script>
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo-placeholder.png" alt="Cuffy's of Cape Cod Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                    <span class="logo-text">Cuffy's</span>
+                </a>
+            </div>
+            
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link active" aria-current="page">Boardwalk Shop</a></li>
+                <li><a href="bakery.html" class="nav-link">Confectionary</a></li>
+                <li><a href="general-store.html" class="nav-link">General Store</a></li>
+                <li><a href="about.html" class="nav-link">Our Story</a></li>
+                <li><a href="contact.html" class="nav-link">Visit Us</a></li>
+            </ul>
+            
+            <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                <span class="sun-icon">☀️</span>
+                <span class="moon-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>The Boardwalk Shop</h1>
+                <p>Tees, Fleece, Accessories & Resort Wear for the Entire Family!</p>
+            </div>
+        </section>
+
+        <!-- Search and Filters Section -->
+        <section class="shop-controls">
+            <div class="container">
+                <div class="search-filter-bar">
+                    <!-- Search Input -->
+                    <div class="search-box">
+                        <label for="shop-search" class="sr-only">Search products</label>
+                        <input 
+                            type="search" 
+                            id="shop-search" 
+                            class="search-input" 
+                            placeholder="Search products..."
+                            aria-label="Search for products">
+                        <button type="button" class="search-btn" aria-label="Search">
+                            <span aria-hidden="true">🔍</span>
+                        </button>
+                    </div>
+
+                    <!-- Filter Controls -->
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label for="category-filter">Category:</label>
+                            <select id="category-filter" class="filter-select">
+                                <option value="all">All Categories</option>
+                                <option value="shirts">T-Shirts</option>
+                                <option value="pants">Sweatshirts & Fleece</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="outerwear">Souvenirs</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="sort-select">Sort by:</label>
+                            <select id="sort-select" class="filter-select">
+                                <option value="name-asc">Name (A-Z)</option>
+                                <option value="name-desc">Name (Z-A)</option>
+                                <option value="price-asc">Price (Low to High)</option>
+                                <option value="price-desc">Price (High to Low)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-info">
+                    <p><span id="results-count">0</span> products found</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Table -->
+        <section class="products-section">
+            <div class="container">
+                <h2>Product Catalog</h2>
+                
+                <!-- Desktop Table View -->
+                <div class="table-container" role="region" aria-label="Products table" tabindex="0">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Image</th>
+                                <th scope="col">Product Name</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Sizes Available</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">In Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Products will be loaded dynamically via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card View -->
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be loaded dynamically via JavaScript -->
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="no-results" hidden>
+                    <p>No products found matching your criteria.</p>
+                    <button class="btn btn-secondary" id="clear-filters">Clear Filters</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Cuffy's of Cape Cod</h4>
+                    <p>Your family's favorite Cape Cod shopping destination! A 20,000 sq ft themed experience featuring something special for everyone.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Boardwalk Shop</a></li>
+                        <li><a href="bakery.html">Bakery</a></li>
+                        <li><a href="general-store.html">General Store</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Visit Us</h4>
+                    <p>723 Main Street<br>West Dennis, MA 02670</p>
+                    <p>Phone: (508) 398-9517<br>Hours: 9am-7pm Daily</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook" title="Follow us on Facebook">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram" title="Follow us on Instagram">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter" title="Follow us on Twitter">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="TikTok" title="Follow us on TikTok">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cuffy's of Cape Cod. All rights reserved. Educational project for PIUG 2024-2025. Tour buses welcome - please call ahead! Tour buses welcome - please call ahead!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Buttons -->
+    <button class="scroll-btn scroll-top" aria-label="Scroll to top" title="Scroll to top">
+        <span aria-hidden="true">↑</span>
+    </button>
+    <button class="scroll-btn scroll-bottom" aria-label="Scroll to bottom" title="Scroll to bottom">
+        <span aria-hidden="true">↓</span>
+    </button>
+
+    <!-- Help Button -->
+    <button class="help-btn" aria-label="Show help" title="Help">
+        <span aria-hidden="true">?</span>
+    </button>
+
+    <!-- Help Modal -->
+    <div class="help-modal" role="dialog" aria-labelledby="help-title" aria-modal="true" hidden>
+        <div class="help-content">
+            <button class="help-close" aria-label="Close help">&times;</button>
+            <h2 id="help-title">Shop Help</h2>
+            <ul>
+                <li><strong>Search:</strong> Type in the search box to filter products by name or description</li>
+                <li><strong>Filter:</strong> Use the category dropdown to filter by product type</li>
+                <li><strong>Sort:</strong> Choose how to sort products from the sort dropdown</li>
+                <li><strong>Mobile View:</strong> Products display as cards on smaller screens</li>
+                <li><strong>Desktop View:</strong> Products display as a table on larger screens</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/theme-toggle.js"></script>
+</body>
+</html>
