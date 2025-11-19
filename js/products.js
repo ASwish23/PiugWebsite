@@ -1,10 +1,4 @@
-/**
- * Cuffy's of Cape Cod - Products Data
- * Educational Project PIUG 2024-2025
- * 
- * Sample product data for Cuffy's Boardwalk Shop
- * Based on actual product categories from cuffys.com
- */
+
 
 const products = [
     {

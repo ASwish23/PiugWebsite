@@ -1,13 +1,4 @@
-/**
- * Cape Cod - Main JavaScript
- * Educational Project PIUG 2024-2025
- * 
- * This file handles:
- * - Navigation menu (hamburger menu for mobile)
- * - Scroll to top/bottom buttons
- * - Help modal
- * - Active navigation highlighting
- */
+
 
 (function() {
     'use strict';
